@@ -12,6 +12,9 @@ namespace interrogazione
         public int NumberOfFighters { get; set; }
         public int NumberOfBombers { get; set; }
         public int NumberOfHelicopters { get; set; }
+        public int FightersLost = 0;    
+        public int BombersLost = 0;
+        public int HelicoptersLost = 0;
 
         public AirForce(string name, int fighters, int bombers, int helicopters)
         {
@@ -34,6 +37,7 @@ namespace interrogazione
             int maxLoss = Math.Min(NumberOfFighters, 22);
             int i = maxLoss > 0 ? Random.Shared.Next(0, maxLoss + 1) : 0;
             NumberOfFighters -= i;
+            FightersLost += i;
             Console.WriteLine($"Fighters losses: {i}");
         }
 
@@ -42,6 +46,7 @@ namespace interrogazione
             int maxLoss = Math.Min(NumberOfBombers, 11);
             int i = maxLoss > 0 ? Random.Shared.Next(0, maxLoss + 1) : 0;
             NumberOfBombers -= i;
+            BombersLost += i;
             Console.WriteLine($"Bombers losses: {i}");
         }
 
@@ -50,6 +55,7 @@ namespace interrogazione
             int maxLoss = Math.Min(NumberOfHelicopters, 38);
             int i = maxLoss > 0 ? Random.Shared.Next(0, maxLoss + 1) : 0;
             NumberOfHelicopters -= i;
+            HelicoptersLost += i;
             Console.WriteLine($"Helicopters losses: {i}");
         }
 
@@ -77,6 +83,13 @@ namespace interrogazione
         {
             Console.WriteLine("The Air Force is retreating...");
             
+        }
+
+        public void PrintCasualties()
+        {
+            Console.WriteLine($"Fighters lost: {FightersLost}");
+            Console.WriteLine($"Bombers lost: {BombersLost}");
+            Console.WriteLine($"Helicopters lost: {HelicoptersLost}");
         }
     }
 }

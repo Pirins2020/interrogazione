@@ -13,6 +13,10 @@ namespace interrogazione
         public int NumberOfSubmarines { get; set; }
         public int NumberOfAircraftCarriers { get; set; }
         public int NumberOfLandingCraft { get; set; }
+        public int DestroyersLost = 0;
+        public int SubmarinesLost = 0;
+        public int AircraftCarriersLost = 0;
+        public int LandingCraftLost = 0;
         public NavalFleet(int destroyers, int submarines, int aircraftCarriers, int numberOfLandingCraft)
         {
             NumberOfDestroyers = destroyers;
@@ -35,6 +39,7 @@ namespace interrogazione
                 int maxLoss = Random.Shared.Next(5, 7);
                 i = Math.Min(NumberOfDestroyers, maxLoss);
                 NumberOfDestroyers -= i;
+                DestroyersLost += i;
             }
             Console.WriteLine($"Destroyers losses: {i}");
         }
@@ -46,6 +51,7 @@ namespace interrogazione
                 int maxLoss = Random.Shared.Next(5, 7);
                 i = Math.Min(NumberOfSubmarines, maxLoss);
                 NumberOfSubmarines -= i;
+                SubmarinesLost += i;
             }
             Console.WriteLine($"Submarines losses: {i}");
         }
@@ -57,6 +63,7 @@ namespace interrogazione
                 int maxLoss = Random.Shared.Next(5, 7);
                 i = Math.Min(NumberOfAircraftCarriers, maxLoss);
                 NumberOfAircraftCarriers -= i;
+                AircraftCarriersLost += i;
             }
             Console.WriteLine($"Aircraft Carriers losses: {i}");
         }
@@ -66,6 +73,7 @@ namespace interrogazione
             int maxLoss = Math.Min(NumberOfLandingCraft, 17);
             int i = maxLoss > 0 ? Random.Shared.Next(0, maxLoss + 1) : 0;
             NumberOfLandingCraft -= i;
+            LandingCraftLost += i;
             Console.WriteLine($"Landing Craft losses: {i}");
         }
 
@@ -96,6 +104,14 @@ namespace interrogazione
         public void RetreatNavalFleet()
         {
             Console.WriteLine("The naval fleet is retreating...");
+        }
+
+        public void PrintCasualities()
+        {
+            Console.WriteLine($"Total Destroyers lost: {DestroyersLost}");
+            Console.WriteLine($"Total Submarines lost: {SubmarinesLost}");
+            Console.WriteLine($"Total Aircraft Carriers lost: {AircraftCarriersLost}");
+            Console.WriteLine($"Total Landing Craft lost: {LandingCraftLost}");
         }
     }
 }

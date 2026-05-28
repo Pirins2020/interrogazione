@@ -14,8 +14,14 @@ namespace interrogazione
         public int NumberOfCamions { get; set; }
         public int NumberOfArtillery { get; set; }
         public int NumberOfSPAA { get; set; }
+
+        public int SoldiersLost = 0;
+        public int TanksLost = 0;
+        public int CamionsLost = 0;
+        public int ArtilleryLost = 0;
+        public int SPAALost = 0;
         public FieldArmy(string name, int soldier, int tanks, int camions, int artillery, int spaa)
-        { 
+        {
             Name = name;
             NumberOfSoldiers = soldier;
             NumberOfTanks = tanks;
@@ -34,26 +40,27 @@ namespace interrogazione
             Console.WriteLine($"Number of SPAA: {NumberOfSPAA}");
         }
 
-        
+
         private static readonly Func<int, int, double, int> CalculateCasualties = (currentUnits, maxBaseLoss, multiplier) =>
         {
             int maxLoss = Math.Min(currentUnits, (int)(maxBaseLoss * multiplier));
             return maxLoss > 0 ? Random.Shared.Next(0, maxLoss + 1) : 0;
         };
 
-        
+
         public bool IsDefeated => NumberOfSoldiers <= 0;
         public int TotalEquipment => NumberOfTanks + NumberOfCamions + NumberOfArtillery + NumberOfSPAA;
 
-        
+
         public bool HasHeavyEquipment() => new[] { NumberOfTanks, NumberOfArtillery, NumberOfSPAA }.Any(qty => qty > 0);
 
-        
+
 
         public void SoldierCasualities(double multiplier = 2.5)
-        { 
+        {
             int i = CalculateCasualties(NumberOfSoldiers, 3300, multiplier);
             NumberOfSoldiers -= i;
+            SoldiersLost += i;
             Console.WriteLine($"Soldiers losses: {i}");
         }
 
@@ -61,6 +68,7 @@ namespace interrogazione
         {
             int i = CalculateCasualties(NumberOfTanks, 55, multiplier);
             NumberOfTanks -= i;
+            TanksLost += i;
             Console.WriteLine($"Tanks losses: {i}");
         }
 
@@ -68,6 +76,7 @@ namespace interrogazione
         {
             int i = CalculateCasualties(NumberOfCamions, 165, multiplier);
             NumberOfCamions -= i;
+            CamionsLost += i;
             Console.WriteLine($"Camions losses: {i}");
         }
 
@@ -75,6 +84,7 @@ namespace interrogazione
         {
             int i = CalculateCasualties(NumberOfArtillery, 55, multiplier);
             NumberOfArtillery -= i;
+            ArtilleryLost += i;
             Console.WriteLine($"Artillery losses: {i}");
         }
 
@@ -82,6 +92,7 @@ namespace interrogazione
         {
             int i = CalculateCasualties(NumberOfSPAA, 27, multiplier);
             NumberOfSPAA -= i;
+            SPAALost += i;
             Console.WriteLine($"SPAA losses: {i}");
         }
 
@@ -122,6 +133,15 @@ namespace interrogazione
             CamionCasualities(multiplier);
             ArtilleryLosses(multiplier);
             SPAALosses(multiplier);
+        }
+
+        public void PrintCasualties()
+        {
+            Console.WriteLine($"Total Soldiers Lost: {SoldiersLost}");
+            Console.WriteLine($"Total Tanks Lost: {TanksLost}");
+            Console.WriteLine($"Total Camions Lost: {CamionsLost}");
+            Console.WriteLine($"Total Artillery Lost: {ArtilleryLost}");
+            Console.WriteLine($"Total SPAA Lost: {SPAALost}");
         }
     }
 }
