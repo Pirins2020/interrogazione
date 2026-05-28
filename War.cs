@@ -270,6 +270,7 @@ namespace interrogazione
                         break;
                     case 3:
                         Attaker.Army.SoldierCasualities();
+                        Attaker.Army.SoldierCasualities();
                         break;
 
                 }
