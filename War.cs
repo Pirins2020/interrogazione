@@ -53,7 +53,7 @@ namespace interrogazione
                 }
 
                 Console.ForegroundColor = ConsoleColor.Magenta;
-                Console.WriteLine($"\n--- BOMBARDAMENTO ROUND {i}/3 ---");
+                Console.WriteLine($"\n--- BOMBARDAMENTO ROUND {i} ---");
                 Console.ResetColor();
 
                 
@@ -74,7 +74,7 @@ namespace interrogazione
                     Console.WriteLine($"[{Defender.Name}] usa le difese antiaeree contro gli aerei nemici");
                     Console.ResetColor();
                     Attaker.AirForce.FighterCasualities();
-                    if (Random.Shared.Next(0, 100) < 30) Attaker.AirForce.BomberCasualities();
+                    if (Random.Shared.Next(0, 100) < 15) Attaker.AirForce.BomberCasualities();
                     if (Random.Shared.Next(0, 100) < 40) Attaker.AirForce.HelicopterCasualities();
                 }
                 else
@@ -101,7 +101,7 @@ namespace interrogazione
                     Console.WriteLine($"[** {Attaker.Name}] usa le difese antiaeree");
                     Console.ResetColor();
                     Defender.AirForce.FighterCasualities();
-                    if (Random.Shared.Next(0, 100) < 45) Defender.AirForce.HelicopterCasualities();
+                    if (Random.Shared.Next(0, 100) < 40) Defender.AirForce.HelicopterCasualities();
                 }
                 else
                 {
@@ -125,7 +125,7 @@ namespace interrogazione
             for (int i = 1; i <= navalBattle; i++)
             {
                 Console.ForegroundColor = ConsoleColor.Blue;
-                Console.WriteLine($"\n--- SCONTRO AERONAVALE ROUND {i}/3 ---");
+                Console.WriteLine($"\n--- SCONTRO AERONAVALE ROUND {i} ---");
                 Console.ResetColor();
 
                 
@@ -296,7 +296,7 @@ namespace interrogazione
                     Console.ForegroundColor = ConsoleColor.Green;
                     Console.WriteLine("\n--- EVENTO TATTICO DI RINFORZI ---");
                     Console.ResetColor();
-                    if (Random.Shared.Next(0, 2) == 0)
+                    if (Random.Shared.Next(0, 3) == 0)
                     {
                         Console.WriteLine($"[{Attaker.Name}] riceve rinforzi freschi sulla spiaggia!");
                         Attaker.Army.Reinforcements();
@@ -310,7 +310,7 @@ namespace interrogazione
 
                 double AttakerSoldiersPct = (double)Attaker.Army.NumberOfSoldiers / 450000.0 * 100.0;
                 double DefenderSoldiersPct = (double)Defender.Army.NumberOfSoldiers / 130000.0 * 100.0;
-                int probabilityOfNegotation = Random.Shared.Next(0, 999999999);
+                int probabilityOfNegotation = Random.Shared.Next(0, 3000);
                 if (AttakerSoldiersPct > 50.0 && AttakerSoldiersPct <= 60.0 && DefenderSoldiersPct > 50.00 && DefenderSoldiersPct <= 60.00 && probabilityOfNegotation == 1234 )
                 {
                     Attaker.accordoDiPace = true;

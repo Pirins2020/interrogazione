@@ -34,7 +34,7 @@ namespace interrogazione
         public void DestroyerCasualities()
         {
             int i = 0;
-            if (NumberOfDestroyers > 0 && Random.Shared.Next(0, 100) < 15)
+            if (NumberOfDestroyers > 0 && Random.Shared.Next(0, 100) < 25)
             {
                 int maxLoss = Random.Shared.Next(5, 7);
                 i = Math.Min(NumberOfDestroyers, maxLoss);
