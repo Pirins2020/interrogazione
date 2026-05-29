@@ -8,8 +8,8 @@ namespace interrogazione
 {
     public class War
     {
-        public State Attaker = new State("Attaker");
-        public DefenderState Defender = new DefenderState("Defender");
+        public State Attaker = new State("Cina");
+        public DefenderState Defender = new DefenderState("Taiwan");
 
         public void StartWar()
         { 
@@ -42,7 +42,7 @@ namespace interrogazione
             Console.WriteLine("                         BOMBARDAMENTO                            ");
             Console.WriteLine("==================================================================");
             Console.ResetColor();
-            Console.WriteLine("** **** avvia un bombardamento con aerei e artiglieria.");
+            Console.WriteLine("La Cina avvia un bombardamento con aerei e artiglieria.");
             
             int bombardament = Random.Shared.Next(1, 9);
             for (int i = 1; i <= bombardament; i++)
@@ -58,7 +58,7 @@ namespace interrogazione
 
                 
                 Console.ForegroundColor = ConsoleColor.Cyan;
-                Console.WriteLine($"\n[** {Attaker.Name}] lancia un bombardamento");
+                Console.WriteLine($"\n[La {Attaker.Name}] lancia un bombardamento");
                 Console.ResetColor();
                 
                 Defender.Army.SoldierCasualities();
@@ -98,7 +98,7 @@ namespace interrogazione
                 if (Attaker.Army.NumberOfSPAA > 0)
                 {
                     Console.ForegroundColor = ConsoleColor.Cyan;
-                    Console.WriteLine($"[** {Attaker.Name}] usa le difese antiaeree");
+                    Console.WriteLine($"[La {Attaker.Name}] usa le difese antiaeree");
                     Console.ResetColor();
                     Defender.AirForce.FighterCasualities();
                     if (Random.Shared.Next(0, 100) < 40) Defender.AirForce.HelicopterCasualities();
@@ -120,17 +120,18 @@ namespace interrogazione
             Console.WriteLine("==================================================================");
             Console.ResetColor();
             Console.WriteLine("Le flotte si scontrano in mare aperto supportate dalle aviazioni.");
-           
-            int navalBattle= Random.Shared.Next(1, 7);
-            for (int i = 1; i <= navalBattle; i++)
+
+            bool navalBattleAttackerWins = false;
+            int numberOfNavalRounds = 1;  
+            while (navalBattleAttackerWins == false && Attaker.Fleet.NumberOfDestroyers > 0 && Defender.Fleet.NumberOfDestroyers > 0)
             {
                 Console.ForegroundColor = ConsoleColor.Blue;
-                Console.WriteLine($"\n--- SCONTRO AERONAVALE ROUND {i} ---");
+                Console.WriteLine($"\n--- SCONTRO AERONAVALE ROUND {numberOfNavalRounds} ---");
                 Console.ResetColor();
 
                 
                 Console.ForegroundColor = ConsoleColor.Cyan;
-                Console.WriteLine($"[** {Attaker.Name}] fa avanzare le navi e lancia attacchi aerei");
+                Console.WriteLine($"[La {Attaker.Name}] fa avanzare le navi e lancia attacchi aerei");
                 Console.ResetColor();
                 Defender.Fleet.DestroyerCasualities();
                 Defender.AirForce.FighterCasualities();
@@ -140,7 +141,7 @@ namespace interrogazione
                 if (Random.Shared.Next(0, 100) < 3)
                 {
                     Console.ForegroundColor = ConsoleColor.DarkYellow;
-                    Console.WriteLine("Un sottomarino di ****** è stato individuato.");
+                    Console.WriteLine("Un sottomarino di Taipei è stato individuato.");
                     Console.ResetColor();
                     Defender.Fleet.SubmarineCasualities();
                 }
@@ -149,7 +150,7 @@ namespace interrogazione
                 Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine($"[{Defender.Name}] risponde al fuoco");
                 Console.ResetColor();
-                Attaker.Fleet.DestroyerCasualities();
+                if (Random.Shared.Next(0, 100) < 75) Attaker.Fleet.DestroyerCasualities();
                 Attaker.AirForce.FighterCasualities();
                 if (Random.Shared.Next(0, 100) < 30) Attaker.AirForce.BomberCasualities();
                 if (Random.Shared.Next(0, 100) < 40) Attaker.AirForce.HelicopterCasualities();
@@ -158,17 +159,27 @@ namespace interrogazione
                 if (Random.Shared.Next(0, 100) < 3) 
                 {
                     Console.ForegroundColor = ConsoleColor.DarkYellow;
-                    Console.WriteLine("Un sottomarino **** **** è stato silurato.");
+                    Console.WriteLine("Un sottomarino della Cina è stato silurato.");
                     Console.ResetColor();
                     Attaker.Fleet.SubmarineCasualities();
                 }
                 if (Random.Shared.Next(0, 100) < 1) // 1%
                 {
                     Console.ForegroundColor = ConsoleColor.DarkRed;
-                    Console.WriteLine("Una portaerei **** **** è stata colpita.");
+                    Console.WriteLine("Una portaerei della Cina è stata colpita.");
                     Console.ResetColor();
                     Attaker.Fleet.AircraftCarrierCasualities();
                 }
+
+                double attakerNavalPct = (double)Attaker.Fleet.NumberOfDestroyers / 160.0 * 100.0;
+                double defenderNavalPct = (double)Defender.Fleet.NumberOfDestroyers / 80.0 * 100.0;
+                if (attakerNavalPct > 50.0 && defenderNavalPct < 50.00)
+                {
+                    navalBattleAttackerWins = true;
+                    break;
+                }
+
+                numberOfNavalRounds++;
 
                 System.Threading.Thread.Sleep(600);
             }
@@ -245,7 +256,7 @@ namespace interrogazione
 
                 
                 Console.ForegroundColor = ConsoleColor.Cyan;
-                Console.WriteLine($"[Attaccante {Attaker.Name} combatte per stabilire una testa di ponte]:");
+                Console.WriteLine($"[La {Attaker.Name} combatte per stabilire una testa di ponte]:");
                 Console.ResetColor();
                 Attaker.Army.SoldierCasualities();
                 
@@ -281,7 +292,7 @@ namespace interrogazione
                 if (Random.Shared.Next(0, 100) < 30) Attaker.AirForce.FighterCasualities();
 
                 Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine($"[Difensore {Defender.Name} contrattacca furiosamente sulle spiagge]:");
+                Console.WriteLine($"[{Defender.Name} contrattacca furiosamente sulle spiagge]:");
                 Console.ResetColor();
                 Defender.Army.SoldierCasualities();
                 Defender.Army.CamionCasualities();
@@ -298,7 +309,7 @@ namespace interrogazione
                     Console.ResetColor();
                     if (Random.Shared.Next(0, 3) == 0)
                     {
-                        Console.WriteLine($"[{Attaker.Name}] riceve rinforzi freschi sulla spiaggia!");
+                        Console.WriteLine($"[La {Attaker.Name}] riceve rinforzi freschi sulla spiaggia!");
                         Attaker.Army.Reinforcements();
                     }
                     else
