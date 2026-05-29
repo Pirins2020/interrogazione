@@ -133,8 +133,8 @@ namespace interrogazione
                 Console.ForegroundColor = ConsoleColor.Cyan;
                 Console.WriteLine($"[La {Attaker.Name}] fa avanzare le navi e lancia attacchi aerei");
                 Console.ResetColor();
-                Defender.Fleet.DestroyerCasualities();
-                Defender.AirForce.FighterCasualities();
+                if (Random.Shared.Next(0, 100) < 80) Defender.Fleet.DestroyerCasualities();
+                if (Random.Shared.Next(0, 100) < 80) Defender.AirForce.FighterCasualities();
                 if (Random.Shared.Next(0, 100) < 40) Defender.AirForce.HelicopterCasualities();
 
                 
@@ -150,8 +150,8 @@ namespace interrogazione
                 Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine($"[{Defender.Name}] risponde al fuoco");
                 Console.ResetColor();
-                if (Random.Shared.Next(0, 100) < 75) Attaker.Fleet.DestroyerCasualities();
-                Attaker.AirForce.FighterCasualities();
+                Attaker.Fleet.DestroyerCasualities();
+                if (Random.Shared.Next(0, 100) < 80) Attaker.AirForce.FighterCasualities();
                 if (Random.Shared.Next(0, 100) < 30) Attaker.AirForce.BomberCasualities();
                 if (Random.Shared.Next(0, 100) < 40) Attaker.AirForce.HelicopterCasualities();
 
